@@ -1,6 +1,13 @@
 # aether
 
-[![CI](https://github.com/iamacoffeepot/aether/actions/workflows/ci.yml/badge.svg)](https://github.com/iamacoffeepot/aether/actions/workflows/ci.yml)
+> [!IMPORTANT]
+> **This repository is archived and read-only.** aether served its purpose:
+> its design was carried into
+> [Aethereal](https://github.com/iamacoffeepot/aethereal), which is now the
+> main repository and where all development continues. The code, the decision
+> records, and the guide stay here as a reference. Nothing new lands in this
+> tree, and its issues and pull requests take no further activity.
+
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 aether is an application engine for games, tools, and interactive systems. A
@@ -24,14 +31,14 @@ at a console, or an agent can start engines, load and replace code, inspect
 live contracts, capture frames, and gather evidence over framed RPC without
 linking into the runtime.
 
-The project is a Rust 2024 workspace and is still moving. Current code defines
-what ships; Accepted Architecture Decision Records under `docs/adr/` preserve
-the load-bearing design and its rejected alternatives. A few applications built
-on the engine live in this tree today, the release demo among them; they
-consume the library rather than belong to it. The
-engine is written with an AI coding agent as a deliberate bet, under recorded
-decisions and CI gates; [How this is built](#how-this-is-built) says exactly
-what that means.
+The project is a Rust 2024 workspace, frozen at its last commit on `main`.
+Everything below describes that tree as it stands. Accepted Architecture
+Decision Records under `docs/adr/` preserve the load-bearing design and its
+rejected alternatives. A few applications built on the engine live in this
+tree, the release demo among them; they consume the library rather than belong
+to it. The engine was written with an AI coding agent as a deliberate bet,
+under recorded decisions and CI gates; [How this was built](#how-this-was-built)
+says exactly what that meant.
 
 ## Start here
 
@@ -149,20 +156,21 @@ cargo run -p aether-chassis-desktop --bin aether-desktop -- \
 
 See [crates/aether-demo/README.md](crates/aether-demo/README.md).
 
-## Status
+## Final state
 
-Pre-1.0. Every crate carries one workspace version (`0.3.0-alpha` on this
-commit) and none are published to crates.io yet. APIs move between minor
-versions; the ADRs record why, and `docs/adr/` is the place to check before
-depending on a subsystem. What changed since 0.3.0-alpha is in
-[CHANGELOG.md](CHANGELOG.md).
+Archived pre-1.0. Every crate carries one workspace version (`0.3.0-alpha`)
+and none were published to crates.io. The tree also holds the 0.4.0-alpha work
+that was never cut as a release; [CHANGELOG.md](CHANGELOG.md) lists it. The
+ADRs under `docs/adr/` record why each subsystem has the shape it has. For the
+engine that is still developed, go to
+[Aethereal](https://github.com/iamacoffeepot/aethereal).
 
 Error policy: `unwrap` and `expect` are clippy-denied in production code, so
 the several thousand hits a grep finds are test assertions. Errors cross
 boundaries as typed enums. A trap inside the native runtime aborts the process
 on purpose (ADR-0063) rather than continuing on corrupted state.
 
-Working today: the desktop, headless, and hub chassis and the in-process substrate harness; the
+Working at the freeze: the desktop, headless, and hub chassis and the in-process substrate harness; the
 mail scheduler and settlement tracking; wasm component load, drop,
 and in-place replace with state carried across the swap; rendering (world
 triangles, textured quads, GPU shapes, text) with a depth-tested camera; audio
@@ -171,7 +179,7 @@ native menus; input subscriptions; file, HTTP, TCP, subprocess, and clipboard
 capabilities; per-actor logs, traces, and cost tables; frame capture; the
 package depot; and the two in-repo test harnesses.
 
-Not here yet: no scene or asset editor application and no control set (a
+Never built here: no scene or asset editor application and no control set (a
 screen is drawn from render shapes and text draws); no replication or netcode layer, only the
 framed RPC the hub and its engines speak plus the HTTP and TCP capabilities; no
 asset pipeline beyond the mesh DSL, OBJ import, WAV and SFZ audio, and TTF
@@ -290,65 +298,40 @@ release. Read [Distribution and packaging](docs/guide/building/distribution.md).
 
 ## Contributing
 
-Planned work lives in GitHub issues. Managed issue-body sections hold the Plan,
-declared surface, and size/model route; a hidden trusted record binds approval
-to that Plan digest and an exact base commit. Implementation uses one isolated
-issue worktree and draft PR, never the primary `main` checkout. PR titles and
-commits use Conventional Commits. Before opening or updating a draft, run:
-
-```sh
-cargo fmt -- --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-```
-
-GitHub Actions owns the expensive build/test matrix; `CI pass` and `Lint title`
-are the checks a head must pass before it lands (`main` has no branch
-protection, so nothing enforces them). The draft's current head must also have no active change
-request, resolved threads, and declared-surface containment. Landing is an
-explicit separate operation. Keep PRs focused, preserve unrelated user changes,
-and do not push directly to `main` or merge
-without that authority. The full lifecycle is written up in
-[Agent and contributor workflow](docs/guide/contributing/agent-workflow.md).
-
-Repository-agent mechanics are surface-specific:
-
-- Codex uses `AGENTS.md`, `.agents/skills/`, and the active Codex tool schema.
-- Claude Code uses `CLAUDE.md` and `.claude/skills/`.
-
-Architecture and public APIs are shared; tool syntax and workflow harnesses are
-not translated by mechanical substitution. Human contributors can start at
-[CONTRIBUTING.md](CONTRIBUTING.md).
+This repository takes no contributions. It is archived, so its issues and pull
+requests are closed to new activity, and work on the engine happens in
+[Aethereal](https://github.com/iamacoffeepot/aethereal). The issue history,
+[CONTRIBUTING.md](CONTRIBUTING.md), and the
+[agent and contributor workflow](docs/guide/contributing/agent-workflow.md)
+remain as a record of how changes were planned, approved, and landed here.
 
 ## Documentation
 
 - `docs/guide/` — task-oriented mdBook source.
 - `docs/adr/` — numbered decision records; check status and supersession.
-- `AGENTS.md` / `.agents/skills/` — Codex repository constraints and workflows.
+- `AGENTS.md` / `.agents/skills/` — the repository constraints and workflows Codex worked under.
 - `CLAUDE.md` / `.claude/skills/` — the same for Claude Code.
-- `.github/workflows/` — hosted CI; conventions in its README.
+- `.github/workflows/` — the hosted CI that gated this tree; conventions in its README. It no longer runs.
 
-Build the guide with mdBook (`cargo install mdbook`; CI pins 0.4.40):
+Build the guide with mdBook (`cargo install mdbook`; CI pinned 0.4.40):
 
 ```sh
 mdbook build docs
 ```
 
-See [Maintaining the guide](docs/guide/contributing/documentation.md) before
-changing navigation or adding a high-drift recipe.
+## How this was built
 
-## How this is built
-
-This codebase is developed with Claude Code. Every load-bearing decision is
-recorded as an Architecture Decision Record before the code lands; the records
+This codebase was developed with Claude Code. Every load-bearing decision was
+recorded as an Architecture Decision Record before the code landed; the records
 sit under `docs/adr/`, each carrying the alternatives that were rejected and
-why. Every change arrives as a pull request. Its `CI pass` check aggregates
+why. Every change arrived as a pull request. Its `CI pass` check aggregated
 formatting, clippy with warnings denied, rustdoc, the sharded test suite,
 duplicate-code detection, unused-dependency detection, lockfile freshness, and
-a check on newly added lint suppressions, and a pull request lands on `main` by
-squash-merge once that check and the `Lint title` check are green.
+a check on newly added lint suppressions, and a pull request landed on `main` by
+squash-merge once that check and the `Lint title` check were green.
 
 ## License
 
 Licensed under either [Apache License 2.0](LICENSE-APACHE) or
-[MIT](LICENSE-MIT), at your option. Contributions are dual-licensed under the
+[MIT](LICENSE-MIT), at your option. Contributions were dual-licensed under the
 same terms unless explicitly stated otherwise; see [CONTRIBUTING.md](CONTRIBUTING.md).
